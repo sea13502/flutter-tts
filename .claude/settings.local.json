@@ -6,7 +6,8 @@
       "mcp__zai-mcp-server__diagnose_error_screenshot",
       "Bash(flutter clean:*)",
       "Bash(flutter devices:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(flutter run:*)"
     ]
   }
 }

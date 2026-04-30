@@ -1,10 +1,9 @@
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._internal();
   static Database? _database;
-  static bool _initialized = false;
 
   DatabaseHelper._internal();
 
@@ -15,15 +14,6 @@ class DatabaseHelper {
   // 表名
   static const String tableUrls = 'urls';
 
-  // 初始化 FFI（必须在第一次使用前调用）
-  static void initialize() {
-    if (!_initialized) {
-      sqfliteFfiInit();
-      databaseFactory = databaseFactoryFfi;
-      _initialized = true;
-    }
-  }
-
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDatabase();
@@ -31,11 +21,7 @@ class DatabaseHelper {
   }
 
   Future<Database> _initDatabase() async {
-    // 确保已初始化
-    initialize();
-
-    // 使用 inMemoryDatabasePath 或getApplicationDocumentsDirectory
-    // Windows 桌面使用 inMemoryDatabasePath 或 getDatabasesPath
+    // 获取数据库路径
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, _databaseName);
 
@@ -132,7 +118,7 @@ class DatabaseHelper {
   Future<int> getUrlCount() async {
     final db = await database;
     final result = await db.rawQuery('SELECT COUNT(*) as count FROM $tableUrls');
-    return result.first['count'] as int? ?? 0;
+    return Sqflite.firstIntValue(result) ?? 0;
   }
 
   // 关闭数据库

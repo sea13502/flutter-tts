@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'webview_page.dart';
-import '../database/url_storage.dart';
+import '../database/database_helper.dart';
 
 class UrlInputPage extends StatefulWidget {
   const UrlInputPage({super.key});
@@ -26,13 +26,13 @@ class _UrlInputPageState extends State<UrlInputPage> {
     });
 
     try {
-      await UrlStorage.instance.load();
+      final urls = await DatabaseHelper.instance.getAllUrls();
 
       if (!mounted) return;
 
       setState(() {
         _savedUrls.clear();
-        _savedUrls.addAll(UrlStorage.instance.urls);
+        _savedUrls.addAll(urls);
         _isLoading = false;
       });
     } catch (e) {
@@ -58,14 +58,9 @@ class _UrlInputPageState extends State<UrlInputPage> {
     }
 
     try {
-      final success = await UrlStorage.instance.addUrl(url);
+      await DatabaseHelper.instance.insertUrl(url);
 
       if (!mounted) return;
-
-      if (!success) {
-        _showSnackBar('该网址已存在', isError: true);
-        return;
-      }
 
       setState(() {
         _savedUrls.insert(0, url);
@@ -82,7 +77,7 @@ class _UrlInputPageState extends State<UrlInputPage> {
     final url = _savedUrls[index];
 
     try {
-      await UrlStorage.instance.removeUrl(url);
+      await DatabaseHelper.instance.deleteUrl(url);
 
       if (!mounted) return;
 
