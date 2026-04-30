@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(flutter pub:*)",
+      "mcp__zai-mcp-server__diagnose_error_screenshot",
+      "Bash(flutter clean:*)",
+      "Bash(flutter devices:*)",
+      "Bash(curl:*)"
+    ]
+  }
+}
